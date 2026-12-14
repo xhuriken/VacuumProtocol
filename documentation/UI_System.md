@@ -87,3 +87,14 @@ Le système de menus permet d'empiler des fenêtres et de gérer proprement les 
   - Utilise l'`ID Steam64` comme clé de persistance pour sauvegarder les réglages d'une session à l'autre.
   - Utilise le `ConnectionId` Mirror au runtime pour appliquer immédiatement le multiplicateur au composant audio `UniVoice` de la cible.
   - Se désactive et se masque automatiquement si la carte joueur correspond au joueur local.
+
+## Menu unique (UI_Menu) et caméra UI dédiée
+
+- **Prefab `Assets/2_Prefabs/UI/UI_Menu.prefab`** : source unique du menu (panneaux principal, Settings, Gameplay, Contrôles, Graphismes, Audio, curseur). Racine `UI_Menu` = `UICamera` + `Canvas`.
+  - `MainMenu.unity` utilise `UI_Menu` (avec le bouton Host).
+  - `MECHA.unity` utilise la variante **`UI_Menu_Pause.prefab`** : Host masqué, particules du titre coupées, fond `Background`. Toute modification des panneaux se fait dans `UI_Menu` et se répercute dans les deux scènes.
+- **Caméra UI (`UIOverlayCamera`)** : caméra URP *Overlay*, orthographique, qui ne voit que le layer `UI`, sans post-process. Elle est empilée sur la caméra de base active : `Camera.main` au menu principal, la caméra du joueur local en jeu (`PlayerV2_Look.OnStartLocalPlayer`). Le Canvas est en Screen Space - Camera sur cette caméra (plan à 100, taille ortho calée sur l'ancienne échelle). Les caméras de base (Main Camera, caméra de `Player_V2`) excluent le layer `UI`.
+  - **Pourquoi** : avant, le menu pause était posé à 0,5 m devant la caméra du joueur ; le robot, les murs et le post-process de jeu passaient devant ou dessus.
+- **Masquage des Shapes dans le scroll (stencil)** : `Viewport/ShapesMask` (Rectangle invisible, `colorMask=0`, queue 2000, ordre −2) écrit 128 dans le stencil ; les Shapes des lignes (`RebindRowUI`) testent `Equal 128` avec `StencilOpPass = Keep` (jamais `Zero`, qui effaçait le masque sous chaque Shape et faisait disparaître les contours). Ordre : fond de ligne −1, contours 0.
+  - Ces Shapes sont en **queue 2000** pour passer sous les textes du Canvas (queue 3000). Tout fond plein du menu doit donc aussi être un Shape en queue 2000 (ordre plus bas que −2), sinon une Image de Canvas recouvre les lignes (cas du `Background` du menu pause).
+- **Échap** : géré par `InGameMenuController` en jeu (il coupe `UINavigationGroup.GoBackOnEscape`), par `UINavigationGroup` au menu principal.

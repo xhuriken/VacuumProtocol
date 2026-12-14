@@ -2241,3 +2241,14 @@ adius = distance * 0.15f (~8.5 degrees) with extremely high frequency, simulatin
 - **`PlayerHealthScreen.cs` [NEW]**: Écoute `PlayerHealth.OnHealthChanged`, lisse le front, accumule une énergie d'impact proportionnelle à la vie perdue et pousse `_Health` / `_Impact` / `_HealFlash` via un `MaterialPropertyBlock` sur le slot 3.
 - **`Player_V2.prefab` [MODIFIED]**: Slot `M_HP` de `SKM_Robot` remplacé par `Mat_PlayerHealthScreen`, composant `PlayerHealthScreen` ajouté sur la racine.
 **Justification:** La logique de vie reste dans `PlayerHealth` (serveur). Le visuel tourne sur chaque client grâce au hook SyncVar existant. Une seule énergie d'impact proportionnelle à la vie perdue unifie drain et coup sec, au lieu d'un effet par événement qui se relancerait à chaque frame pendant le drain.
+
+## [2026-12-14] - Menu unique et caméra UI dédiée (UI_Menu / UI_Menu_Pause)
+**Goal:** Un seul menu partagé entre le menu principal et le menu pause, qui reste lisible et cliquable en jeu (rebind des contrôles compris).
+**Changes:**
+- **`UI_Menu.prefab` [NEW]** / **`UI_Menu_Pause.prefab` [NEW, variante]** : le Canvas du menu principal devient le prefab source ; le menu pause de `MECHA` (ancienne copie complète) est remplacé par une variante (Host masqué, fond).
+- **`UIOverlayCamera.cs` [NEW]** : caméra overlay URP orthographique (layer UI seul, sans post-process), empilée sur la caméra de base. `PlayerV2_Look` l'empile sur la caméra du joueur local au lieu de rattacher tous les Canvas à 0,5 m ; `InGameMenuController` ne touche plus à la caméra.
+- **`RebindRowUI.prefab`** : stencil `Keep` au lieu de `Zero`, contours au-dessus du fond.
+- **`CustomTextButton.cs`** : rotation des dots en local (`DOLocalRotate`).
+- **`UINavigationGroup.cs` / `InGameMenuController.cs`** : Échap traité une seule fois en pause.
+- **Background du menu pause** : Rectangle Shapes en queue 2000 au lieu d'une Image.
+**Justification:** Les deux Canvas étaient des copies qui divergeaient. Le menu pause, rendu par la caméra du joueur, était caché par le robot et le décor. Le stencil `Zero` faisait s'effacer les Shapes qui se chevauchent dans le scroll. Un `DORotate` en espace monde faisait tourner les dots sur un axe de travers dès que le Canvas suivait la caméra.
