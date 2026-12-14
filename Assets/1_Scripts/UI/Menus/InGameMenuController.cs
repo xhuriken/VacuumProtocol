@@ -50,6 +50,12 @@ public class InGameMenuController : MonoBehaviour
         {
             _navigationGroup = _menuCanvasObject.GetComponentInChildren<UINavigationGroup>(true);
         }
+
+        // This controller owns Escape; the group polling it too made one press go back twice.
+        if (_navigationGroup != null)
+        {
+            _navigationGroup.GoBackOnEscape = false;
+        }
     }
 
     private void Start()
