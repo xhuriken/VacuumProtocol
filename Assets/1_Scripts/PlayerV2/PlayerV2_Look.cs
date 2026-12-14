@@ -59,8 +59,7 @@ public class PlayerV2_Look : NetworkBehaviour
             _torsoYaw = _controller.TorsoRigidbody.rotation.eulerAngles.y;
         }
         
-        // Apply the FOV from the settings and bind the camera to the Canvases
-        if (_enableDebugLogs) Debug.Log($"[CanvasBinding] PlayerV2_Look.OnStartLocalPlayer executed. Controller={_controller?.name}, CameraTransform={_controller?.CameraTransform?.name}");
+        // Apply the FOV from the settings and stack the menu UI camera on the player camera
 
         Camera cam = null;
         if (_controller != null && _controller.CameraTransform != null)
@@ -77,7 +76,7 @@ public class PlayerV2_Look : NetworkBehaviour
         }
 
         _playerCamera = cam;
-        if (_enableDebugLogs) Debug.Log($"[CanvasBinding] Camera found for the player: {(_playerCamera != null ? _playerCamera.name : "NONE (NULL)")}");
+        if (_enableDebugLogs) Debug.Log($"[PlayerV2_Look] Camera found for the player: {(_playerCamera != null ? _playerCamera.name : "NONE (NULL)")}");
 
         if (_playerCamera != null)
         {
@@ -88,26 +87,15 @@ public class PlayerV2_Look : NetworkBehaviour
                 if (_enableDebugLogs) Debug.Log($"[PlayerV2_Look] Initial FOV applied to '{_playerCamera.name}': {SettingsManager.Instance.CurrentSettings.FieldOfView}° and OnSettingsChanged listener enabled.");
             }
 
-            // Automatically bind every Screen Space - Camera Canvas of the scene (active or inactive)
-            Canvas[] sceneCanvases = Resources.FindObjectsOfTypeAll<Canvas>();
-            if (_enableDebugLogs) Debug.Log($"[CanvasBinding] Scanning {sceneCanvases.Length} Canvases found in resources...");
-
-            int boundCount = 0;
-            foreach (Canvas canvas in sceneCanvases)
+            // The menu UI renders through its own overlay camera, stacked on the local player camera.
+            if (UIOverlayCamera.Instance != null)
             {
-                if (canvas != null && canvas.gameObject.scene.isLoaded)
-                {
-                    if (_enableDebugLogs) Debug.Log($"[CanvasBinding] Canvas '{canvas.name}' detected | Mode={canvas.renderMode} | WorldCam={canvas.worldCamera?.name ?? "null"}");
-                    if (canvas.renderMode == RenderMode.ScreenSpaceCamera)
-                    {
-                        canvas.worldCamera = _playerCamera;
-                        canvas.planeDistance = 0.5f;
-                        boundCount++;
-                        if (_enableDebugLogs) Debug.Log($"[CanvasBinding] -> SUCCESS: Camera '{_playerCamera.name}' assigned to '{canvas.name}'");
-                    }
-                }
+                UIOverlayCamera.Instance.AttachTo(_playerCamera);
             }
-            if (_enableDebugLogs) Debug.Log($"[CanvasBinding] Total ScreenSpaceCamera Canvases bound: {boundCount}");
+            else
+            {
+                Debug.LogWarning($"[PlayerV2_Look] '{gameObject.name}': no UIOverlayCamera in the scene, the pause menu will not render.", this);
+            }
         }
     }
 
