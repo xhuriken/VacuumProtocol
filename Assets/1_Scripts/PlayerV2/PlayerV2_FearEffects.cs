@@ -37,17 +37,26 @@ public class PlayerV2_FearEffects : MonoBehaviour
             return;
         }
 
-        // Fetch the global volume to modify its overrides
-        _globalVolume = FindObjectOfType<Volume>();
-        if (_globalVolume != null && _globalVolume.profile != null)
+        // Fetch the gameplay base volume (not the PostUI menu volume) to modify its overrides
+        int postUILayer = LayerMask.NameToLayer("PostUI");
+        foreach (var volume in FindObjectsByType<Volume>(FindObjectsSortMode.None))
         {
-            // .profile creates an instance (clone) so the original asset is not modified in the Editor
-            if (_globalVolume.profile.TryGet(out _vignette))
-            {
-                _defaultIntensity = _vignette.intensity.value;
-                _defaultColor = _vignette.color.value;
-            }
+            if (volume.isGlobal && volume.gameObject.layer != postUILayer) { _globalVolume = volume; break; }
         }
+        if (_globalVolume == null)
+        {
+            Debug.LogError($"[PlayerV2_FearEffects] '{gameObject.name}': no global base Volume in the scene, the fear vignette is disabled.", this);
+            return;
+        }
+
+        // .profile creates an instance (clone) so the original asset is not modified in the Editor
+        if (!_globalVolume.profile.TryGet(out _vignette))
+        {
+            Debug.LogWarning($"[PlayerV2_FearEffects] '{gameObject.name}': base Volume '{_globalVolume.name}' has no Vignette override, the fear effect is disabled.", this);
+            return;
+        }
+        _defaultIntensity = _vignette.intensity.value;
+        _defaultColor = _vignette.color.value;
     }
 
     private void Update()

@@ -2252,3 +2252,12 @@ adius = distance * 0.15f (~8.5 degrees) with extremely high frequency, simulatin
 - **`UINavigationGroup.cs` / `InGameMenuController.cs`** : Échap traité une seule fois en pause.
 - **Background du menu pause** : Rectangle Shapes en queue 2000 au lieu d'une Image.
 **Justification:** Les deux Canvas étaient des copies qui divergeaient. Le menu pause, rendu par la caméra du joueur, était caché par le robot et le décor. Le stencil `Zero` faisait s'effacer les Shapes qui se chevauchent dans le scroll. Un `DORotate` en espace monde faisait tourner les dots sur un axe de travers dès que le Canvas suivait la caméra.
+
+## [2026-12-14] - Post-processing en source unique (PP_Base / PP_Menu)
+**Goal:** Même look entre menu principal, lobby et jeu, avec des effets propres au menu (lens distortion) y compris dans le menu pause.
+**Changes:**
+- **`PP_Base.asset`** (ex `SampleSceneProfile`, même GUID) déplacé dans `Assets/4_Graphics/PostProcess/`. **`PP_Menu.asset` [NEW]** : seulement la lens distortion du menu.
+- **Layer `PostUI` [NEW]** et volume `PP_MenuVolume` dans `UI_Menu`, vu uniquement par la caméra UI.
+- **`UIOverlayCamera.cs`** : `OwnsPostProcess` choisit la caméra qui fait le post-process (UI ou base, jamais les deux). **`InGameMenuController.cs`** bascule à l'ouverture/fermeture de la pause.
+- **`PlayerV2_FearEffects.cs` / `GameplaySettingsConsumer.cs`** : ciblent le volume de base au lieu du premier Volume trouvé.
+**Justification:** Un profil commun + des profils « delta » empilés par priorité évitent deux profils complets qui divergent. Le post-process doit tourner une seule fois en fin de pile : sinon le CRT (renderer feature) passe deux fois et assombrit l'image.
