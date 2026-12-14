@@ -379,7 +379,8 @@ public class CustomTextButton : UICustomButtonBase
                 .SetEase(Ease.OutBack);
 
             // Playful spinning of the dots parent continuously while hovered!
-            _dots.transform.DORotate(new Vector3(0f, 0f, 360f), 1.2f, RotateMode.FastBeyond360)
+            // Local rotation: the canvas follows the player camera in game, a world rotation tilted the spin axis.
+            _dots.transform.DOLocalRotate(new Vector3(0f, 0f, 360f), 1.2f, RotateMode.FastBeyond360)
                 .SetLoops(-1, LoopType.Incremental)
                 .SetEase(Ease.Linear);
         }
@@ -483,7 +484,7 @@ public class CustomTextButton : UICustomButtonBase
                 .SetEase(Ease.OutQuad);
 
             // Smoothly rotate back to 0 degrees alignment
-            _dots.transform.DORotate(Vector3.zero, _hoverDuration)
+            _dots.transform.DOLocalRotate(Vector3.zero, _hoverDuration)
                 .SetEase(Ease.OutQuad);
         }
 
