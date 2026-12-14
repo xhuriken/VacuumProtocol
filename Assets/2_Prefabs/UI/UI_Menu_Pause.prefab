@@ -62,7 +62,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ShapesRuntime::Shapes.Rectangle
   blendMode: 1
   scaleMode: 0
-  color: {r: 0, g: 0.13207549, b: 0.12874252, a: 1}
+  color: {r: 0, g: 0, b: 0, a: 1}
   detailLevel: 2
   culling: 0
   boundsPadding: 0
@@ -225,7 +225,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 539778907351331380, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 166
+      value: 182
       objectReference: {fileID: 0}
     - target: {fileID: 612572675247632755, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_AnchorMax.y
@@ -245,7 +245,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 665900987901555350, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: height
-      value: 166
+      value: 182
       objectReference: {fileID: 0}
     - target: {fileID: 779264375162367884, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_AnchorMax.y
@@ -533,7 +533,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2959716652833310869, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 166
+      value: 182
       objectReference: {fileID: 0}
     - target: {fileID: 3232650087457588642, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1325,7 +1325,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8074872224361306804, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: height
-      value: 166
+      value: 182
       objectReference: {fileID: 0}
     - target: {fileID: 8359814498068397407, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_AnchorMax.y

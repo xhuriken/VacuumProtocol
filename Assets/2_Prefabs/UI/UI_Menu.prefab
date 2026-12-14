@@ -234,7 +234,7 @@ MonoBehaviour:
   stencilWriteMask: 255
   pivot: 1
   width: 700
-  height: 254
+  height: 350
   type: 3
   cornerRadiusMode: 0
   cornerRadii: {x: 4, y: 4, z: 4, w: 4}
@@ -6569,7 +6569,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -25, y: 6}
-  m_SizeDelta: {x: 0, y: 254}
+  m_SizeDelta: {x: 0, y: 350}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &2479345089468208347
 GameObject:
@@ -7274,55 +7274,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIShapeSizeSync
   _rectangle: {fileID: 6930620545617377401}
   _rectTransform: {fileID: 7838787229959431142}
---- !u!1 &3176026731334391867
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8944004583696405850}
-  - component: {fileID: 2344401042019806585}
-  m_Layer: 10
-  m_Name: PP_MenuVolume
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8944004583696405850
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3176026731334391867}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4683527520250927822}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2344401042019806585
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3176026731334391867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
-  m_IsGlobal: 1
-  priority: 10
-  blendDistance: 0
-  weight: 1
-  sharedProfile: {fileID: 11400000, guid: 0c88decaa52eb3440b4a9b4de2ed3131, type: 2}
 --- !u!1 &3358990615259612662
 GameObject:
   m_ObjectHideFlags: 0
@@ -10772,7 +10723,7 @@ MonoBehaviour:
   stencilWriteMask: 255
   pivot: 1
   width: 700
-  height: 254
+  height: 350
   type: 3
   cornerRadiusMode: 0
   cornerRadii: {x: 4, y: 4, z: 4, w: 4}
@@ -12224,7 +12175,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -25, y: 6}
-  m_SizeDelta: {x: 0, y: 254}
+  m_SizeDelta: {x: 0, y: 350}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &8905690884071631454
 GameObject:
@@ -12462,7 +12413,6 @@ Transform:
   m_Children:
   - {fileID: 33357222276426781}
   - {fileID: 5249194345170408148}
-  - {fileID: 8944004583696405850}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &45221742030222595
