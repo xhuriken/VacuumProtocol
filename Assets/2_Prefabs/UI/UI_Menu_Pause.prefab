@@ -225,7 +225,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 539778907351331380, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 102
+      value: 118
       objectReference: {fileID: 0}
     - target: {fileID: 612572675247632755, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_AnchorMax.y
@@ -245,7 +245,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 665900987901555350, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: height
-      value: 102
+      value: 118
       objectReference: {fileID: 0}
     - target: {fileID: 779264375162367884, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_AnchorMax.y
@@ -527,9 +527,13 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2776480302725136599, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2959716652833310869, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 102
+      value: 118
       objectReference: {fileID: 0}
     - target: {fileID: 3232650087457588642, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_AnchorMax.y
@@ -653,6 +657,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3448698445340001608, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489982253702288023, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
+      propertyPath: _ownsPostProcess
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3629829483474811942, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
@@ -1317,7 +1325,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8074872224361306804, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: height
-      value: 102
+      value: 118
       objectReference: {fileID: 0}
     - target: {fileID: 8359814498068397407, guid: 75795c122d889c540aa3c7de28c7c4a5, type: 3}
       propertyPath: m_AnchorMax.y

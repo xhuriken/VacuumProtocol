@@ -16,7 +16,12 @@ public class GameplaySettingsConsumer : MonoBehaviour, ISettingsConsumer
     private void Start()
     {
         // Look up the global Volume only once at startup to avoid wasting performance
-        _globalVolume = FindFirstObjectByType<Volume>();
+        // The gameplay base volume, not the PostUI menu volume.
+        int postUILayer = LayerMask.NameToLayer("PostUI");
+        foreach (var volume in FindObjectsByType<Volume>(FindObjectsSortMode.None))
+        {
+            if (volume.isGlobal && volume.gameObject.layer != postUILayer) { _globalVolume = volume; break; }
+        }
         if (_globalVolume == null || _globalVolume.profile == null)
         {
             Debug.LogError($"[GameplaySettingsConsumer] '{gameObject.name}': no Volume with a profile in the scene, motion blur settings cannot be applied.", this);

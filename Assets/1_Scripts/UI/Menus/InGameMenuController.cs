@@ -144,6 +144,12 @@ public class InGameMenuController : MonoBehaviour
             EnsureUIInput();
         }
 
+        // Open pause = menu look (UI camera runs post with the menu volume); closed = gameplay post on the player camera.
+        if (UIOverlayCamera.Instance != null)
+        {
+            UIOverlayCamera.Instance.OwnsPostProcess = opened;
+        }
+
         // 2. Cursor and player pause handling
         if (opened)
         {

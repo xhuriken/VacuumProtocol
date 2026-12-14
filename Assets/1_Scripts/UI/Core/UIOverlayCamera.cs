@@ -2,10 +2,12 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Description: URP Overlay camera that renders only the menu UI, stacked on top of whichever Base camera is active.
+/// Description: URP Overlay camera that renders only the menu UI, stacked on top of whichever Base camera is active,
+/// and the single owner of the decision "which camera of the stack runs post-processing".
 /// Context: Child of the UI_Menu prefab, next to its Canvas (Screen Space - Camera bound to this camera). One per scene.
-/// Justification: The menu used to be bound to the player camera at 0.5 m, so world geometry (the robot itself, walls) covered it
-/// and gameplay post-processing hit it. An overlay camera clears depth and only sees the UI layer, so nothing in the world can occlude the menu.
+/// Justification: The menu used to be bound to the player camera at 0.5 m, so world geometry covered it. Post-processing must run
+/// exactly once, on the last camera that needs it: two passes apply the CRT renderer feature twice and darken the image.
+/// When this camera owns post-processing it sees the base volumes plus the PostUI menu volume, so the menu look covers the whole screen.
 /// </summary>
 [RequireComponent(typeof(Camera))]
 public class UIOverlayCamera : MonoBehaviour
@@ -13,8 +15,22 @@ public class UIOverlayCamera : MonoBehaviour
     /// <summary>The menu overlay camera of the loaded scene.</summary>
     public static UIOverlayCamera Instance { get; private set; }
 
+    [Tooltip("Role: True = this UI camera runs post-processing for the whole stack (main menu, open pause menu) and the base camera's post-processing is turned off. False = the base camera runs it (gameplay, keeps motion blur).")]
+    [SerializeField] private bool _ownsPostProcess = true;
+
     private Camera _camera;
     private Camera _baseCamera;
+
+    /// <summary>Whether this UI camera, rather than the base camera, runs post-processing. Setting it updates both cameras.</summary>
+    public bool OwnsPostProcess
+    {
+        get => _ownsPostProcess;
+        set
+        {
+            _ownsPostProcess = value;
+            ApplyPostProcessOwnership();
+        }
+    }
 
     private void Awake()
     {
@@ -24,6 +40,7 @@ public class UIOverlayCamera : MonoBehaviour
         {
             Debug.LogError($"[UIOverlayCamera] '{name}' must be an Overlay camera, otherwise it replaces the game view.", this);
         }
+        ApplyPostProcessOwnership();
     }
 
     private void Start()
@@ -48,13 +65,25 @@ public class UIOverlayCamera : MonoBehaviour
         var stack = baseCamera.GetUniversalAdditionalCameraData().cameraStack;
         if (!stack.Contains(_camera)) stack.Add(_camera);
         _baseCamera = baseCamera;
+        ApplyPostProcessOwnership();
+    }
+
+    private void ApplyPostProcessOwnership()
+    {
+        _camera.GetUniversalAdditionalCameraData().renderPostProcessing = _ownsPostProcess;
+        if (_baseCamera != null)
+        {
+            _baseCamera.GetUniversalAdditionalCameraData().renderPostProcessing = !_ownsPostProcess;
+        }
     }
 
     private void Detach()
     {
         if (_baseCamera != null)
         {
-            _baseCamera.GetUniversalAdditionalCameraData().cameraStack.Remove(_camera);
+            var data = _baseCamera.GetUniversalAdditionalCameraData();
+            data.cameraStack.Remove(_camera);
+            data.renderPostProcessing = true; // Alone again: the base camera runs its own post-processing.
         }
         _baseCamera = null;
     }
