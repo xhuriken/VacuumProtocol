@@ -50,6 +50,12 @@ public class InGameMenuController : MonoBehaviour
         {
             _navigationGroup = _menuCanvasObject.GetComponentInChildren<UINavigationGroup>(true);
         }
+
+        // This controller owns Escape; the group polling it too made one press go back twice.
+        if (_navigationGroup != null)
+        {
+            _navigationGroup.GoBackOnEscape = false;
+        }
     }
 
     private void Start()
@@ -135,7 +141,7 @@ public class InGameMenuController : MonoBehaviour
 
         if (opened)
         {
-            BindCanvasCamera();
+            EnsureUIInput();
         }
 
         // 2. Cursor and player pause handling
@@ -166,52 +172,18 @@ public class InGameMenuController : MonoBehaviour
         }
     }
 
-    /// <summary>Binds the local player's camera to the menu Canvas and makes sure UI raycasts and an EventSystem work.</summary>
-    private void BindCanvasCamera()
+    /// <summary>Makes sure UI raycasts and an EventSystem work. The Canvas camera is the UIOverlayCamera, set in the UI_Menu prefab.</summary>
+    private void EnsureUIInput()
     {
         Canvas targetCanvas = _menuCanvas != null ? _menuCanvas : GetComponentInParent<Canvas>();
         if (targetCanvas == null) targetCanvas = GetComponent<Canvas>();
 
-        if (_enableDebugLogs) Debug.Log($"[InGameMenuController] BindCanvasCamera() called. TargetCanvas={(targetCanvas != null ? targetCanvas.name : "NULL")}, RenderMode={(targetCanvas != null ? targetCanvas.renderMode.ToString() : "N/A")}");
-
-        if (targetCanvas != null)
+        if (targetCanvas == null)
         {
-            Camera cam = null;
-            if (PlayerV2_Controller.LocalInstance != null)
-            {
-                if (PlayerV2_Controller.LocalInstance.CameraTransform != null)
-                {
-                    cam = PlayerV2_Controller.LocalInstance.CameraTransform.GetComponentInChildren<Camera>(true);
-                    if (_enableDebugLogs) Debug.Log($"[InGameMenuController] Camera lookup via LocalInstance.CameraTransform ({PlayerV2_Controller.LocalInstance.CameraTransform.name}) -> Result: {(cam != null ? cam.name : "NULL")}");
-                }
-                if (cam == null)
-                {
-                    cam = PlayerV2_Controller.LocalInstance.GetComponentInChildren<Camera>(true);
-                    if (_enableDebugLogs) Debug.Log($"[InGameMenuController] Camera lookup via LocalInstance root ({PlayerV2_Controller.LocalInstance.name}) -> Result: {(cam != null ? cam.name : "NULL")}");
-                }
-            }
-            else
-            {
-                Debug.LogWarning("[InGameMenuController] PlayerV2_Controller.LocalInstance is NULL when BindCanvasCamera runs!");
-            }
-
-            if (cam == null)
-            {
-                cam = Camera.main;
-                if (_enableDebugLogs) Debug.Log($"[InGameMenuController] Fallback lookup Camera.main -> Result: {(cam != null ? cam.name : "NULL")}");
-            }
-
-            if (cam != null)
-            {
-                targetCanvas.worldCamera = cam;
-                targetCanvas.planeDistance = 0.5f;
-                if (_enableDebugLogs) Debug.Log($"[InGameMenuController] -> SUCCESS: Camera '{cam.name}' bound to Canvas '{targetCanvas.name}' with planeDistance=0.5");
-            }
-            else
-            {
-                Debug.LogError($"[InGameMenuController] ERROR: No camera could be found to bind Canvas '{targetCanvas.name}'!");
-            }
-
+            Debug.LogError($"[InGameMenuController] '{gameObject.name}': no menu Canvas assigned or found.", this);
+        }
+        else
+        {
             // Make sure the Canvas GraphicRaycaster is not blocked by the player's 3D colliders (head, torso, arms)
             UnityEngine.UI.GraphicRaycaster raycaster = targetCanvas.GetComponent<UnityEngine.UI.GraphicRaycaster>();
             if (raycaster != null)

@@ -103,7 +103,7 @@ MonoBehaviour:
   zOffsetUnits: 0
   colorMask: 15
   stencilComp: 3
-  stencilOpPass: 1
+  stencilOpPass: 0
   stencilRefID: 128
   stencilReadMask: 255
   stencilWriteMask: 255
@@ -670,7 +670,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6968601941562957185, guid: e9cddf6a5f1b4884bb2d32ea3b78c808, type: 3}
       propertyPath: m_SortingOrder
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6968601941562957185, guid: e9cddf6a5f1b4884bb2d32ea3b78c808, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -694,7 +694,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8681858773608466484, guid: e9cddf6a5f1b4884bb2d32ea3b78c808, type: 3}
       propertyPath: stencilOpPass
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -824,7 +824,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6968601941562957185, guid: e9cddf6a5f1b4884bb2d32ea3b78c808, type: 3}
       propertyPath: m_SortingOrder
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6968601941562957185, guid: e9cddf6a5f1b4884bb2d32ea3b78c808, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -868,7 +868,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8681858773608466484, guid: e9cddf6a5f1b4884bb2d32ea3b78c808, type: 3}
       propertyPath: stencilOpPass
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

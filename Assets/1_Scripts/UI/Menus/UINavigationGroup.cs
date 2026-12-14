@@ -17,6 +17,15 @@ public class UINavigationGroup : MonoBehaviour
     [Tooltip("Role: If enabled, pressing the Escape key will automatically invoke GoBack.\nUse Case: Hardware back navigation.\nJustification: Allows Escape to function as a universal back button in menus.")]
     [SerializeField] private bool _goBackOnEscape = true;
 
+    /// <summary>
+    /// Description: Whether this group polls Escape itself. A controller that owns Escape (InGameMenuController) turns it off so one key press triggers exactly one back step.
+    /// </summary>
+    public bool GoBackOnEscape
+    {
+        get => _goBackOnEscape;
+        set => _goBackOnEscape = value;
+    }
+
     [Tooltip("Role: The stack tracking Left panel navigation history.\nUse Case: History stack.\nJustification: Allows going back to previous Left panels dynamically.")]
     private readonly Stack<UIPanelController> _history = new Stack<UIPanelController>();
 
