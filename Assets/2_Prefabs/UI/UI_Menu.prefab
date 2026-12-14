@@ -234,7 +234,7 @@ MonoBehaviour:
   stencilWriteMask: 255
   pivot: 1
   width: 700
-  height: 254
+  height: 334
   type: 3
   cornerRadiusMode: 0
   cornerRadii: {x: 4, y: 4, z: 4, w: 4}
@@ -6569,7 +6569,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -25, y: 6}
-  m_SizeDelta: {x: 0, y: 254}
+  m_SizeDelta: {x: 0, y: 334}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &2479345089468208347
 GameObject:
@@ -10772,7 +10772,7 @@ MonoBehaviour:
   stencilWriteMask: 255
   pivot: 1
   width: 700
-  height: 254
+  height: 334
   type: 3
   cornerRadiusMode: 0
   cornerRadii: {x: 4, y: 4, z: 4, w: 4}
@@ -12224,7 +12224,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -25, y: 6}
-  m_SizeDelta: {x: 0, y: 254}
+  m_SizeDelta: {x: 0, y: 334}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &8905690884071631454
 GameObject:
